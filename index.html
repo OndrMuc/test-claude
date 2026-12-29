@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test-App: To-do-Liste</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+    form { display: flex; gap: 8px; }
+    input { flex: 1; padding: 8px; font-size: 1rem; }
+    button { padding: 8px 12px; font-size: 1rem; cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #ddd; }
+    li span { flex: 1; cursor: pointer; overflow-wrap: anywhere; }
+    li.done span { text-decoration: line-through; color: #888; }
+  </style>
+</head>
+<body>
+  <h1>Meine To-dos</h1>
+  <form id="form">
+    <input id="input" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe" autocomplete="off" required>
+    <button type="submit">Hinzufügen</button>
+  </form>
+  <ul id="list"></ul>
+
+  <script>
+    const form = document.getElementById('form');
+    const input = document.getElementById('input');
+    const list = document.getElementById('list');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+
+      const item = document.createElement('li');
+      const label = document.createElement('span');
+      label.textContent = text;
+      label.addEventListener('click', () => item.classList.toggle('done'));
+
+      const remove = document.createElement('button');
+      remove.textContent = 'Löschen';
+      remove.addEventListener('click', () => item.remove());
+
+      item.append(label, remove);
+      list.append(item);
+      input.value = '';
+      input.focus();
+    });
+  </script>
+</body>
+</html>
